@@ -353,7 +353,7 @@ You may need to create a rule for WFN in the Notifier to unblock it.</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="Notifier" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\notifier.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\Resources\Notifier.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="FW_TITLE_NO_CONNECTION" xml:space="preserve">
     <value>No blocked connections detected.</value>
