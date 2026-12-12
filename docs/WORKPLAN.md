@@ -19,33 +19,74 @@ See [ARCHITECTURE.md](../ARCHITECTURE.md) for how the application works today.
 | Scheduled task creation: the `schtasks /Create` result is no longer overwritten by `/Run`; arguments are XML-escaped (the command is already in CDATA); the generated XML is validated; the temp file is always deleted. | `Console/Helpers/InstallHelper.cs` | `LogHelper.Error` now accepts a null exception. |
 | Linked resources in `.resx` use the exact file name casing, so the solution builds on Linux with `-p:EnableWindowsTargeting=true`. | `Common/`, `Console/` `Properties/Resources.resx` | |
 
-Status: built with the .NET 8 SDK on Linux (0 errors). **Not yet tested on Windows**: run the tests and a manual check of the notification popup and of the Notifier installation (Console > Status) before merging.
+Status: built with the .NET 8 SDK on Linux (0 errors). **Not yet tested on Windows** (in progress, maintainer): run the tests and a manual check of the notification popup and of the Notifier installation (Console > Status) before merging.
 
-## Next steps
+## Roadmap
 
-### 1. `EventLogWatcher` instead of `EventLog.EntryWritten` (issue #167)
+Direction agreed with the maintainer (2026-12-12): leave WPF for the WinUI API through **Uno Platform** and, later, port WFN to **Linux** to widen its audience. Priorities 1 and 2 above still drive the order. The key structural step, needed by the WFP mode, the new UI and Linux alike, is to separate a **privileged core** (interception + rule management, running as a service/daemon) from an **unprivileged UI** talking to it over IPC.
 
-Low-risk intermediate step before WFP:
+Steps, in order (each one shippable on its own, WPF stays the shipped UI until the Uno UI reaches parity):
 
-- use `System.Diagnostics.Eventing.Reader.EventLogWatcher` with an XPath query restricted to the firewall event IDs (`*[System[(EventID=5152 or EventID=5157)]]`, plus 5156 if the activity indicator is kept);
-- keep an `EventBookmark` so that no event is lost between restarts or under load;
-- read the event data by name (`EventRecord.Properties` / XML) rather than by replacement-string index;
-- keep the existing pipeline (`CurrentConn`, `App.AddItem`) unchanged behind it.
+### 0. Pull request for the reliability fixes
 
-### 2. Optional WFP interception mode (architecture to validate with the maintainer before coding)
+Being tested on Windows by the maintainer; then open the PR to `master`.
 
-Constraints and proposed approach:
+### 1. Upgrade .NET 8 → .NET 10 (LTS)
 
-- **Events**: subscribe with `FwpmNetEventSubscribe` (`FWPM_NET_EVENT_TYPE_CLASSIFY_DROP`, and `CLASSIFY_ALLOW` if needed). This does not depend on the system audit policy. It needs administrator rights and the `FWPM_ENGINE_OPTION_COLLECT_NET_EVENTS` engine option.
+.NET 8 support ended on 2026-11-10, and Uno requires a recent .NET. Still WPF; update the csproj files, CI workflows (`dotnet-version`), packages (including `log4net`, see NU1902), README/CONTRIBUTING/CLAUDE.md.
+
+### 2. Isolate a UI-free core
+
+- `Common` currently has `UseWPF` and mixes logic with WPF view models, themes and converters: move the WPF parts to a separate UI assembly, so the core targets plain `net10.0-windows` (later also `net10.0` for Linux, with Windows-only code isolated).
+- Define two abstractions, with the current behavior as the first implementation:
+  - **blocked-connection source** (today: the Security event log),
+  - **rule manager** (today: Windows Firewall rules through COM `INetFwPolicy2`).
+- Then switch the event-log source to `EventLogWatcher` (issue #167):
+  - XPath query restricted to the firewall event IDs (`*[System[(EventID=5152 or EventID=5157)]]`, plus 5156 if the activity indicator is kept);
+  - `EventBookmark` so that no event is lost between restarts or under load;
+  - read the event data by name (`EventRecord.Properties` / XML) rather than by replacement-string index;
+  - the rest of the pipeline (`CurrentConn`, `App.AddItem`) unchanged.
+
+### 3. Privileged service + IPC (architecture to validate with the maintainer before coding)
+
+- A Windows service (elevated) owns the connection source and the rule manager; the Notifier and the Console become clients and no longer need to run elevated.
+- IPC to choose (named pipes with a simple contract, or gRPC over named pipes), with access control (only the interactive user / administrators).
+- Replaces the scheduled task + elevated Notifier model; must keep a migration path and an uninstall that reverts everything.
+
+### 4. Optional WFP interception mode (architecture to validate with the maintainer before coding)
+
+- **Events**: subscribe with `FwpmNetEventSubscribe` (`FWPM_NET_EVENT_TYPE_CLASSIFY_DROP`, and `CLASSIFY_ALLOW` if needed). This does not depend on the system audit policy. It needs administrator rights (hence the service) and the `FWPM_ENGINE_OPTION_COLLECT_NET_EVENTS` engine option.
 - **No "suspend and ask"** from user mode: pausing a connection while the user decides requires a signed kernel callout driver. Realistic approach: **block by default, notify, then add an allow filter** (the application retries, as today with the Windows Firewall).
 - **Filter management**: a dedicated WFP provider and sublayer (fixed GUIDs, own weight), persistent or dynamic filters by design choice, cleanup on uninstall, and a clear story for coexistence with Windows Firewall rules (which are WFP filters themselves, in other sublayers: arbitration rules must be documented and tested).
-- **Process model**: probably an elevated Windows service owning the WFP session and filters, with the Notifier (user session) talking to it over IPC. To be decided.
 - **Product**: an option, not a replacement. The event-log mode stays the default until the WFP mode is proven.
 - **Native API access**: CsWin32 can generate the `Fwpm*` functions and structures (add them to a `NativeMethods.txt`).
 
-### 3. Pull request for the reliability fixes
+Steps 4 and 5 can be swapped if UI progress is preferred.
 
-Open the PR to `master` from this branch once tested on Windows.
+### 5. Uno Platform UI, Windows target only (= the WinUI port)
+
+- Single Uno project targeting Windows App SDK (native WinUI) first; the Skia desktop target is added in step 6 on the same UI code. Check the current Uno documentation and templates before starting (platform.uno).
+- Start with the **Notifier** (small) to validate the risky parts: small always-on-top popup positioned near the notification area (`AppWindow`), tray icon, behavior when not elevated. Then the Console, page by page.
+- Known porting work from WPF:
+  - no `Style.Triggers` / `DataTrigger` / `MultiBinding`: use visual states, `x:Bind`, converters;
+  - **no built-in DataGrid** in WinUI: choose the grid component early (data grids are part of priority 2), check what works well on Uno today;
+  - Mapsui and LiveCharts have WinUI/Uno packages; `CountryFlag.Wpf` must be replaced; `TempSharedLib/System.Device.dll` (geolocation) must be replaced.
+- **Wokhan.Core** (published for `netstandard2.0`/`net6.0`) is cross-platform and can stay (used in `Console/UI/Controls/BandwidthGraph*`, `Console/UI/BindingConverters/UnitFormatConverter.cs`).
+- **Wokhan.UI** (published for `net6.0-windows` and Android only) is to be dropped or its features replaced. Current usage:
+  - `CustomAdorner` attached properties (`Image` about 40 times, `Header`, `HeaderImage`, `CornerRadius`, `PreserveTemplate`): icon + text decorations on buttons/tabs/headers;
+  - `CustomWindowChrome` (Console windows, Notifier popup): custom title bar, replaced by the WinUI title bar customization;
+  - converters `BooleanNegateConverter`, `ObjectToBoolConverter`, `ValueToVisibilityConverter`, `ValueToVisibilityNegateConverter` (trivial to rewrite), `GeoLocationToBingLocation`, `GeoLocationsToBingLocationCollection` (probably obsolete: check);
+  - `Wokhan.UI.Extensions` in `Console/UI/Pages/EventsLog.xaml.cs`, and `Common/UI/Theme.xaml`.
+
+### 6. Linux
+
+- Enable the Uno Skia desktop target.
+- Linux backends for the two core abstractions, in a daemon:
+  - interception with **nftables + NFQUEUE**: user space can hold the first packet of a connection until the user decides, i.e. a real "suspend and ask" (unlike Windows without a driver);
+  - attribution of connections to processes through `/proc` (or eBPF): nftables can match on uid/cgroup but not on executable path;
+  - rules in a dedicated nftables table, easy to isolate and remove; document coexistence with firewalld/ufw.
+- Riskiest UI part: the notification popup (positioning, always-on-top, tray icon depend on the window manager/desktop environment).
+- Positioning: OpenSnitch and Portmaster already exist on Linux; WFN must bring something of its own (e.g. the Console: map, bandwidth, unified Windows/Linux experience).
 
 ## Audit findings not handled yet
 
@@ -58,7 +99,7 @@ Reliability:
 - `RuleManager/Program.cs`: checks for 11 parameters but reads `param[11]` (index out of range). The project is not in the solution and targets .NET Framework 4.5.2: confirm whether it is still used, otherwise remove it (same question for `Console.Tests/` and `Notifier.Tests/`).
 - `Console/Helpers/InstallHelper.Uninstall` only removes the scheduled task (audit policy, registry value and default rules stay).
 - CI runs no tests (`.github/workflows/*.yml`).
-- `log4net` 2.0.17 has a known moderate vulnerability (NU1902): update.
+- `log4net` 2.0.17 has a known moderate vulnerability (NU1902): update (planned in roadmap step 1).
 
 Documentation:
 

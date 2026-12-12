@@ -33,6 +33,7 @@ WFN (Windows Firewall Notifier) is a C# / .NET 8 / WPF application for Windows. 
 
 - The Notifier and the Console run elevated and change system settings (firewall rules, audit policy, registry, scheduled tasks). Be conservative: no new system-wide change without an explicit request, and always provide a way to undo it.
 - No regression on the existing event-log-based mode: new mechanisms (e.g. WFP interception) are opt-in.
-- The WFP interception mode needs an architecture agreed with the maintainer **before** any code is written (see docs/WORKPLAN.md).
+- The WFP interception mode and the privileged service + IPC need an architecture agreed with the maintainer **before** any code is written (see docs/WORKPLAN.md).
+- Target direction: Uno Platform (WinUI API) UI, then Linux. Keep new logic out of WPF code-behind and view models when it can live in the core, and keep interception and rule management behind the core abstractions (see docs/WORKPLAN.md, roadmap). Do not add new dependencies on `Wokhan.UI`.
 - `RuleManager/`, `Console.Tests/` and `Notifier.Tests/` are legacy projects outside the solution: do not modify them without asking.
 - Do not commit build outputs (`bin/`, `obj/`).
