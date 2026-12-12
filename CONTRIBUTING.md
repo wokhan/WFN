@@ -27,7 +27,9 @@ Some rules apply, of course...
 
 Any IDE would do as long as conventions are followed. 
 
-The best one being Visual Studio (Community is way enough) 2019 (last update to support .NET 5.0).
+The best one being Visual Studio 2022 (Community is way enough), with the .NET 8 SDK.
+
+Before starting, read [ARCHITECTURE.md](ARCHITECTURE.md) (how the application is built) and [docs/WORKPLAN.md](docs/WORKPLAN.md) (current priorities and known issues).
 
 You can use the latest update, but avoid any preview as they're not production ready. 
 
