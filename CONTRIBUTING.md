@@ -27,7 +27,7 @@ Some rules apply, of course...
 
 Any IDE would do as long as conventions are followed. 
 
-The best one being Visual Studio 2022 (Community is way enough), with the .NET 8 SDK.
+The best one being Visual Studio 2026 (Community is way enough), with the .NET 10 SDK.
 
 Before starting, read [ARCHITECTURE.md](ARCHITECTURE.md) (how the application is built) and [docs/WORKPLAN.md](docs/WORKPLAN.md) (current priorities and known issues).
 

@@ -17,6 +17,7 @@ See [ARCHITECTURE.md](../ARCHITECTURE.md) for how the application works today.
 | Atomic "find a pending request, else add" on the UI thread (`TryMergeWithExisting`): no more duplicate popups for concurrent events. | `Notifier/App.cs` | |
 | `int.Parse(SourcePort)` replaced by `int.TryParse` (fallback to 0 with a warning): a non-numeric port no longer drops the notification silently. | `Notifier/App.cs` | |
 | Scheduled task creation: the `schtasks /Create` result is no longer overwritten by `/Run`; arguments are XML-escaped (the command is already in CDATA); the generated XML is validated; the temp file is always deleted. | `Console/Helpers/InstallHelper.cs` | `LogHelper.Error` now accepts a null exception. |
+| Upgrade to .NET 10 (LTS, .NET 8 support ended on 2026-11-10): target frameworks, runtime-aligned packages (10.0.x), `log4net` 3.6.0 (fixes NU1902), `System.Linq.Dynamic.Core` pinned to 1.8.0 (transitive dependency of Wokhan.Core, 1.2.24 has critical vulnerabilities), obsolete `System.*` 4.3.x and `Microsoft.VisualBasic` references removed, CI on .NET 10 with `actions/checkout@v4` and `actions/setup-dotnet@v4`. | csproj files, `.github/workflows/` | Branch `feature/net10-upgrade`. Same warning count as before (157). Self-contained `win-x64` publish checked on Linux. To check on Windows: log4net output (major version change), sorting in the Console grids (Dynamic LINQ). |
 | Linked resources in `.resx` use the exact file name casing, so the solution builds on Linux with `-p:EnableWindowsTargeting=true`. | `Common/`, `Console/` `Properties/Resources.resx` | |
 
 Status: built with the .NET 8 SDK on Linux (0 errors). **Not yet tested on Windows** (in progress, maintainer): run the tests and a manual check of the notification popup and of the Notifier installation (Console > Status) before merging.
@@ -33,7 +34,7 @@ Being tested on Windows by the maintainer; then open the PR to `master`.
 
 ### 1. Upgrade .NET 8 → .NET 10 (LTS)
 
-.NET 8 support ended on 2026-11-10, and Uno requires a recent .NET. Still WPF; update the csproj files, CI workflows (`dotnet-version`), packages (including `log4net`, see NU1902), README/CONTRIBUTING/CLAUDE.md.
+Done on branch `feature/net10-upgrade` (see "Done"): to test on Windows, then merge after step 0.
 
 ### 2. Isolate a UI-free core
 
@@ -99,12 +100,11 @@ Reliability:
 - `RuleManager/Program.cs`: checks for 11 parameters but reads `param[11]` (index out of range). The project is not in the solution and targets .NET Framework 4.5.2: confirm whether it is still used, otherwise remove it (same question for `Console.Tests/` and `Notifier.Tests/`).
 - `Console/Helpers/InstallHelper.Uninstall` only removes the scheduled task (audit policy, registry value and default rules stay).
 - CI runs no tests (`.github/workflows/*.yml`).
-- `log4net` 2.0.17 has a known moderate vulnerability (NU1902): update (planned in roadmap step 1).
+- `Console/UI/Windows/MainWindow.xaml.cs` uses the obsolete `AssemblyName.ProcessorArchitecture` (SYSLIB0037) for the title.
 
 Documentation:
 
-- `README.md` says .NET 7 (the code targets .NET 8) and mentions Windows 7.
-- `CONTRIBUTING.md` still mentions Visual Studio 2019 / .NET 5 and is marked as a draft.
+- `CONTRIBUTING.md` is still marked as a draft (requirements updated, the rest to review).
 
 Repository hygiene:
 

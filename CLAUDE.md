@@ -9,12 +9,12 @@ Guidance for AI coding agents (and humans) working on this repository.
 
 ## Project in one paragraph
 
-WFN (Windows Firewall Notifier) is a C# / .NET 8 / WPF application for Windows. It is **not** a firewall: it configures the Windows Firewall to block outgoing connections by default, reads blocked-connection events (5157/5152) from the Security event log, and shows a popup (Notifier) to allow or block the program by creating Windows Firewall rules (COM `INetFwPolicy2`). The Console (`WFN.exe`) monitors connections and installs the Notifier (scheduled task + `auditpol`).
+WFN (Windows Firewall Notifier) is a C# / .NET 10 / WPF application for Windows. It is **not** a firewall: it configures the Windows Firewall to block outgoing connections by default, reads blocked-connection events (5157/5152) from the Security event log, and shows a popup (Notifier) to allow or block the program by creating Windows Firewall rules (COM `INetFwPolicy2`). The Console (`WFN.exe`) monitors connections and installs the Notifier (scheduled task + `auditpol`).
 
 ## Build and test
 
-- Windows: `dotnet build WindowsFirewallNotifier.sln` (or Visual Studio 2022). Tests: `dotnet test Common.Tests/Common.Tests.csproj`.
-- Linux (cloud agents): install the .NET 8 SDK, then `dotnet build WindowsFirewallNotifier.sln -p:EnableWindowsTargeting=true`. This only checks compilation: tests cannot run on Linux (Windows Desktop runtime, Windows Firewall, admin rights). Say so explicitly when reporting.
+- Windows: `dotnet build WindowsFirewallNotifier.sln` (or Visual Studio 2026). Tests: `dotnet test Common.Tests/Common.Tests.csproj`.
+- Linux (cloud agents): install the .NET 10 SDK, then `dotnet build WindowsFirewallNotifier.sln -p:EnableWindowsTargeting=true`. This only checks compilation: tests cannot run on Linux (Windows Desktop runtime, Windows Firewall, admin rights). Say so explicitly when reporting.
 - The solution has many existing warnings (nullability, NU1701...). Do not add new ones in the code you touch; do not mass-fix existing ones in unrelated changes.
 - CI (`.github/workflows/`) only publishes builds; it runs no tests.
 

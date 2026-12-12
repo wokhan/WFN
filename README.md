@@ -1,6 +1,6 @@
 # WFN (Windows Firewall Notifier)
 
-![](https://img.shields.io/badge/.NET-8.0-blue)
+![](https://img.shields.io/badge/.NET-10.0-blue)
 ![](https://img.shields.io/badge/UI-WPF-green)
 ![](https://img.shields.io/badge/Status-Active-green) 
 
@@ -38,7 +38,7 @@ The latest release for version 2.0, kept here if you encounter issues with 2.5.
 **Keep in mind, beta versions are work in progress! Read the full description page before downloading!**  
 
 ## 🧰 Requirements  
-The current version (nightlies) targets .NET 8 and therefore requires Windows 10 or later; the standalone builds embed the framework, the AnyCPU build requires the .NET 8 Desktop Runtime. Older releases: v2.0 requires Windows 7 or later with .NET Framework 4.5.2+. 
+The current version (nightlies) targets .NET 10 and therefore requires Windows 10 or later; the standalone builds embed the framework, the AnyCPU build requires the .NET 10 Desktop Runtime. Older releases: v2.0 requires Windows 7 or later with .NET Framework 4.5.2+. 
 
 Windows Server 2008 or later are not officially supported, but WFN should work fine on them.  
 

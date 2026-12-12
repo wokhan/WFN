@@ -35,7 +35,7 @@ Default operating mode ("notification mode"):
 
 ## 2. Solution layout
 
-`WindowsFirewallNotifier.sln` contains four projects, all targeting `net8.0-windows` (WPF):
+`WindowsFirewallNotifier.sln` contains four projects, all targeting `net10.0-windows` (WPF):
 
 | Project | Output | Role |
 |---|---|---|
@@ -118,7 +118,7 @@ Resources exist in English and French: `Common/Properties/Resources(.fr).resx` a
 
 ## 8. Build, CI and tests
 
-- Windows: open the solution in Visual Studio 2022 (17.8+) or run `dotnet build WindowsFirewallNotifier.sln`.
-- Linux (e.g. cloud agents): `dotnet build WindowsFirewallNotifier.sln -p:EnableWindowsTargeting=true` compiles everything (.NET 8 SDK). The tests cannot **run** on Linux (they need the Windows Desktop runtime, and several need the Windows Firewall).
-- CI (`.github/workflows/nightly.yml` on push to `master`, `release.yml` on release): `windows-latest`, .NET 8, `dotnet publish` for AnyCPU, x64 self-contained and x86 self-contained, then zip and upload. **No test is run in CI.**
+- Windows: open the solution in Visual Studio 2026 or run `dotnet build WindowsFirewallNotifier.sln`.
+- Linux (e.g. cloud agents): `dotnet build WindowsFirewallNotifier.sln -p:EnableWindowsTargeting=true` compiles everything (.NET 10 SDK). The tests cannot **run** on Linux (they need the Windows Desktop runtime, and several need the Windows Firewall).
+- CI (`.github/workflows/nightly.yml` on push to `master`, `release.yml` on release): `windows-latest`, .NET 10, `dotnet publish` for AnyCPU, x64 self-contained and x86 self-contained, then zip and upload. **No test is run in CI.**
 - Tests: `Common.Tests` (NUnit 3). Categories defined in `Common.Tests/NUnit/NUnitTestBase.cs`: integration, manual and "fixme" (`NetshHelperTest` is marked fixme). Firewall and `netsh` tests need Windows, and probably administrator rights.
