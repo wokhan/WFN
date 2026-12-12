@@ -20,15 +20,15 @@ jobs:
             pub-folder: win-x86/
             self-contained: --self-contained true
     steps:
-    - uses: actions/checkout@v3.3.0
+    - uses: actions/checkout@v4
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.300
+        dotnet-version: 10.0.x
     - name: Build and publish
       run: dotnet publish ${{ matrix.release }} -c Release ${{ matrix.self-contained }}
     - name: Zip published files
-      run: compress-archive -path ./bin/net8.0-windows/${{ matrix.pub-folder }}publish/* -destinationpath ./bin/net8.0-windows/wfn-${{ matrix.release-name }}.zip
+      run: compress-archive -path ./bin/net10.0-windows/${{ matrix.pub-folder }}publish/* -destinationpath ./bin/net10.0-windows/wfn-${{ matrix.release-name }}.zip
     - name: Get release
       id: get_release
       uses: bruceadams/get-release@v1.2.2
@@ -41,7 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
           upload_url: ${{ steps.get_release.outputs.upload_url }}
-          asset_path: ./bin/net8.0-windows/wfn-${{ matrix.release-name }}.zip
+          asset_path: ./bin/net10.0-windows/wfn-${{ matrix.release-name }}.zip
           asset_name: wfn-${{ steps.get_release.outputs.tag_name }}-${{ matrix.release-name }}.zip 
           asset_content_type: application/zip 
       

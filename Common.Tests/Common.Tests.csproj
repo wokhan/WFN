@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-	<TargetFramework>net8.0-windows</TargetFramework>
+	<TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>Wokhan.WindowsFirewallNotifier.Console.Tests</AssemblyName>
     <RootNamespace>Wokhan.WindowsFirewallNotifier.Console.Tests</RootNamespace>
     <Description>Windows Firewall Notifier - Common Tests</Description>
@@ -39,6 +39,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <!-- Transitive dependency of Wokhan.Core: version 1.2.24 has known critical vulnerabilities. -->
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.8.0" />
     <PackageReference Include="Wokhan.Core" Version="0.9.8-beta" />
   </ItemGroup>
   <ItemGroup>
