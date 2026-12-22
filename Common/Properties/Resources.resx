@@ -364,4 +364,58 @@ You may need to create a rule for WFN in the Notifier to unblock it.</value>
   <data name="ActivityWindow_OrientationVertical" xml:space="preserve">
     <value>Switch to vertical orientation</value>
   </data>
+  <data name="LockoutGuard_Title" xml:space="preserve">
+    <value>Risk of losing access to this computer</value>
+  </data>
+  <data name="LockoutGuard_Intro" xml:space="preserve">
+    <value>The new settings block connections that are allowed today. You could lose access to this computer:</value>
+  </data>
+  <data name="LockoutGuard_RemoteSession" xml:space="preserve">
+    <value>- you are connected through a remote session (Remote Desktop);</value>
+  </data>
+  <data name="LockoutGuard_VirtualMachine" xml:space="preserve">
+    <value>- this computer is a virtual machine ({0}): if you reach it over the network, you could lose access to it;</value>
+  </data>
+  <data name="LockoutGuard_CloudVirtualMachine" xml:space="preserve">
+    <value>- this computer is a cloud virtual machine ({0}): it is only reachable over the network and its management agents need outgoing access;</value>
+  </data>
+  <data name="LockoutGuard_ProgramsWithoutRule" xml:space="preserve">
+    <value>- these programs give access to this computer and have active connections that no rule allows, they would be cut:</value>
+  </data>
+  <data name="LockoutGuard_InboundProgram" xml:space="preserve">
+    <value>{0} (incoming, port {1})</value>
+  </data>
+  <data name="LockoutGuard_OutboundProgram" xml:space="preserve">
+    <value>{0} (outgoing)</value>
+  </data>
+  <data name="LockoutGuard_MorePrograms" xml:space="preserve">
+    <value>... and {0} more</value>
+  </data>
+  <data name="LockoutGuard_ChoiceWithPrograms" xml:space="preserve">
+    <value>Yes: create allow rules for these programs, then apply.
+No: apply without creating any rule.
+Cancel: change nothing.</value>
+  </data>
+  <data name="LockoutGuard_ChoiceWithoutPrograms" xml:space="preserve">
+    <value>OK: apply the new settings.
+Cancel: change nothing.</value>
+  </data>
+  <data name="LockoutGuard_AutoRevertNote" xml:space="preserve">
+    <value>After applying, you will have {0} seconds to confirm the new settings. Without confirmation, the previous settings are restored automatically.</value>
+  </data>
+  <data name="ConfirmPolicy_Title" xml:space="preserve">
+    <value>Keep the new firewall settings?</value>
+  </data>
+  <data name="ConfirmPolicy_Message" xml:space="preserve">
+    <value>The new firewall settings have been applied. If your connection to this computer still works, confirm them. Otherwise the previous settings will be restored automatically.</value>
+  </data>
+  <data name="ConfirmPolicy_Countdown" xml:space="preserve">
+    <value>Restoring the previous settings in {0} seconds...</value>
+  </data>
+  <data name="ConfirmPolicy_Keep" xml:space="preserve">
+    <value>Keep the new settings</value>
+  </data>
+  <data name="ConfirmPolicy_Revert" xml:space="preserve">
+    <value>Restore now</value>
+  </data>
 </root>

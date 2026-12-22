@@ -747,4 +747,157 @@ public class Resources {
             return ResourceManager.GetString("TXT_SERVICES_TOOLTIP", resourceCulture);
         }
     }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Risk of losing access to this computer.
+    /// </summary>
+    public static string LockoutGuard_Title {
+        get {
+            return ResourceManager.GetString("LockoutGuard_Title", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to The new settings block connections that are allowed today. You could lose access to this computer:.
+    /// </summary>
+    public static string LockoutGuard_Intro {
+        get {
+            return ResourceManager.GetString("LockoutGuard_Intro", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to - you are connected through a remote session (Remote Desktop);.
+    /// </summary>
+    public static string LockoutGuard_RemoteSession {
+        get {
+            return ResourceManager.GetString("LockoutGuard_RemoteSession", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to - this computer is a virtual machine ({0}): if you reach it over the network, you could lose access to it;.
+    /// </summary>
+    public static string LockoutGuard_VirtualMachine {
+        get {
+            return ResourceManager.GetString("LockoutGuard_VirtualMachine", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to - this computer is a cloud virtual machine ({0}): it is only reachable over the network and its management agents need outgoing access;.
+    /// </summary>
+    public static string LockoutGuard_CloudVirtualMachine {
+        get {
+            return ResourceManager.GetString("LockoutGuard_CloudVirtualMachine", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to - these programs give access to this computer and have active connections that no rule allows, they would be cut:.
+    /// </summary>
+    public static string LockoutGuard_ProgramsWithoutRule {
+        get {
+            return ResourceManager.GetString("LockoutGuard_ProgramsWithoutRule", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to {0} (incoming, port {1}).
+    /// </summary>
+    public static string LockoutGuard_InboundProgram {
+        get {
+            return ResourceManager.GetString("LockoutGuard_InboundProgram", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to {0} (outgoing).
+    /// </summary>
+    public static string LockoutGuard_OutboundProgram {
+        get {
+            return ResourceManager.GetString("LockoutGuard_OutboundProgram", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to ... and {0} more.
+    /// </summary>
+    public static string LockoutGuard_MorePrograms {
+        get {
+            return ResourceManager.GetString("LockoutGuard_MorePrograms", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Yes: create allow rules for these programs, then apply. No: apply without creating any rule. Cancel: change nothing..
+    /// </summary>
+    public static string LockoutGuard_ChoiceWithPrograms {
+        get {
+            return ResourceManager.GetString("LockoutGuard_ChoiceWithPrograms", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to OK: apply the new settings. Cancel: change nothing..
+    /// </summary>
+    public static string LockoutGuard_ChoiceWithoutPrograms {
+        get {
+            return ResourceManager.GetString("LockoutGuard_ChoiceWithoutPrograms", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to After applying, you will have {0} seconds to confirm the new settings. Without confirmation, the previous settings are restored automatically..
+    /// </summary>
+    public static string LockoutGuard_AutoRevertNote {
+        get {
+            return ResourceManager.GetString("LockoutGuard_AutoRevertNote", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Keep the new firewall settings?.
+    /// </summary>
+    public static string ConfirmPolicy_Title {
+        get {
+            return ResourceManager.GetString("ConfirmPolicy_Title", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to The new firewall settings have been applied. If your connection to this computer still works, confirm them. Otherwise the previous settings will be restored automatically..
+    /// </summary>
+    public static string ConfirmPolicy_Message {
+        get {
+            return ResourceManager.GetString("ConfirmPolicy_Message", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Restoring the previous settings in {0} seconds....
+    /// </summary>
+    public static string ConfirmPolicy_Countdown {
+        get {
+            return ResourceManager.GetString("ConfirmPolicy_Countdown", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Keep the new settings.
+    /// </summary>
+    public static string ConfirmPolicy_Keep {
+        get {
+            return ResourceManager.GetString("ConfirmPolicy_Keep", resourceCulture);
+        }
+    }
+    
+    /// <summary>
+    ///   Looks up a localized string similar to Restore now.
+    /// </summary>
+    public static string ConfirmPolicy_Revert {
+        get {
+            return ResourceManager.GetString("ConfirmPolicy_Revert", resourceCulture);
+        }
+    }
 }

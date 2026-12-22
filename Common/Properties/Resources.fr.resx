@@ -181,4 +181,58 @@ Pouvez-vous vérifier la configuration du pare-feu Windows pour une règle nomm�
   <data name="SERVICES_UNDEF" xml:space="preserve">
     <value>Plusieurs instances trouvées.</value>
   </data>
+  <data name="LockoutGuard_Title" xml:space="preserve">
+    <value>Risque de perte d'accès à cet ordinateur</value>
+  </data>
+  <data name="LockoutGuard_Intro" xml:space="preserve">
+    <value>Les nouveaux réglages bloquent des connexions autorisées aujourd'hui. Vous pourriez perdre l'accès à cet ordinateur :</value>
+  </data>
+  <data name="LockoutGuard_RemoteSession" xml:space="preserve">
+    <value>- vous êtes connecté via une session distante (Bureau à distance) ;</value>
+  </data>
+  <data name="LockoutGuard_VirtualMachine" xml:space="preserve">
+    <value>- cet ordinateur est une machine virtuelle ({0}) : si vous y accédez par le réseau, vous pourriez en perdre l'accès ;</value>
+  </data>
+  <data name="LockoutGuard_CloudVirtualMachine" xml:space="preserve">
+    <value>- cet ordinateur est une machine virtuelle cloud ({0}) : il n'est accessible que par le réseau et ses agents de gestion ont besoin d'accès sortants ;</value>
+  </data>
+  <data name="LockoutGuard_ProgramsWithoutRule" xml:space="preserve">
+    <value>- ces programmes donnent accès à cet ordinateur et ont des connexions actives qu'aucune règle n'autorise, elles seraient coupées :</value>
+  </data>
+  <data name="LockoutGuard_InboundProgram" xml:space="preserve">
+    <value>{0} (entrant, port {1})</value>
+  </data>
+  <data name="LockoutGuard_OutboundProgram" xml:space="preserve">
+    <value>{0} (sortant)</value>
+  </data>
+  <data name="LockoutGuard_MorePrograms" xml:space="preserve">
+    <value>... et {0} autre(s)</value>
+  </data>
+  <data name="LockoutGuard_ChoiceWithPrograms" xml:space="preserve">
+    <value>Oui : créer des règles d'autorisation pour ces programmes, puis appliquer.
+Non : appliquer sans créer de règle.
+Annuler : ne rien modifier.</value>
+  </data>
+  <data name="LockoutGuard_ChoiceWithoutPrograms" xml:space="preserve">
+    <value>OK : appliquer les nouveaux réglages.
+Annuler : ne rien modifier.</value>
+  </data>
+  <data name="LockoutGuard_AutoRevertNote" xml:space="preserve">
+    <value>Après application, vous aurez {0} secondes pour confirmer les nouveaux réglages. Sans confirmation, les réglages précédents seront restaurés automatiquement.</value>
+  </data>
+  <data name="ConfirmPolicy_Title" xml:space="preserve">
+    <value>Conserver les nouveaux réglages du pare-feu ?</value>
+  </data>
+  <data name="ConfirmPolicy_Message" xml:space="preserve">
+    <value>Les nouveaux réglages du pare-feu ont été appliqués. Si votre connexion à cet ordinateur fonctionne toujours, confirmez-les. Sinon, les réglages précédents seront restaurés automatiquement.</value>
+  </data>
+  <data name="ConfirmPolicy_Countdown" xml:space="preserve">
+    <value>Restauration des réglages précédents dans {0} secondes...</value>
+  </data>
+  <data name="ConfirmPolicy_Keep" xml:space="preserve">
+    <value>Conserver les nouveaux réglages</value>
+  </data>
+  <data name="ConfirmPolicy_Revert" xml:space="preserve">
+    <value>Restaurer maintenant</value>
+  </data>
 </root>

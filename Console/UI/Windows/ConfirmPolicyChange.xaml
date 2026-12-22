@@ -1,0 +1,17 @@
+﻿<Window x:Class="Wokhan.WindowsFirewallNotifier.Console.UI.Windows.ConfirmPolicyChange"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:resx="clr-namespace:Wokhan.WindowsFirewallNotifier.Common.Properties;assembly=Wokhan.WindowsFirewallNotifier.Common"
+        Title="{x:Static resx:Resources.ConfirmPolicy_Title}"
+        SizeToContent="WidthAndHeight" MaxWidth="520"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Topmost="True" ShowInTaskbar="True">
+    <StackPanel Margin="16">
+        <TextBlock Text="{x:Static resx:Resources.ConfirmPolicy_Message}" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <TextBlock x:Name="txtCountdown" FontWeight="Bold" Margin="0,0,0,16" AutomationProperties.LiveSetting="Polite" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnKeep" Content="{x:Static resx:Resources.ConfirmPolicy_Keep}" Padding="12,4" Margin="0,0,8,0" Click="btnKeep_Click" />
+            <Button Content="{x:Static resx:Resources.ConfirmPolicy_Revert}" Padding="12,4" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

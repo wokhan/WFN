@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Wokhan.WindowsFirewallNotifier.Common.Logging;
+using Wokhan.WindowsFirewallNotifier.Common.Net.WFP.Lockout;
 using Wokhan.WindowsFirewallNotifier.Common.Net.WFP.Rules;
 using Wokhan.WindowsFirewallNotifier.Common.Processes;
 using Wokhan.WindowsFirewallNotifier.Common.UAP;
@@ -267,6 +268,36 @@ public static partial class FirewallHelper
         firewallPolicy.DefaultInboundAction[profile] = blockInbound ? NET_FW_ACTION_.NET_FW_ACTION_BLOCK : NET_FW_ACTION_.NET_FW_ACTION_ALLOW;
         firewallPolicy.DefaultOutboundAction[profile] = blockOutbound ? NET_FW_ACTION_.NET_FW_ACTION_BLOCK : NET_FW_ACTION_.NET_FW_ACTION_ALLOW;
         firewallPolicy.NotificationsDisabled[profile] = disableInNotif;
+    }
+
+    /// <summary>
+    /// Reads the current default policy of the three profiles (to be restored later with <see cref="ApplyPolicySnapshot"/>).
+    /// </summary>
+    public static FirewallPolicySnapshot GetPolicySnapshot()
+    {
+        return new FirewallPolicySnapshot(GetProfilePolicy(NET_FW_PROFILE_TYPE2_.NET_FW_PROFILE2_PRIVATE),
+                                          GetProfilePolicy(NET_FW_PROFILE_TYPE2_.NET_FW_PROFILE2_PUBLIC),
+                                          GetProfilePolicy(NET_FW_PROFILE_TYPE2_.NET_FW_PROFILE2_DOMAIN));
+    }
+
+    private static ProfilePolicy GetProfilePolicy(NET_FW_PROFILE_TYPE2_ profile)
+    {
+        return new ProfilePolicy(firewallPolicy.FirewallEnabled[profile],
+                                 firewallPolicy.DefaultInboundAction[profile] == NET_FW_ACTION_.NET_FW_ACTION_BLOCK,
+                                 firewallPolicy.DefaultOutboundAction[profile] == NET_FW_ACTION_.NET_FW_ACTION_BLOCK,
+                                 firewallPolicy.NotificationsDisabled[profile]);
+    }
+
+    /// <summary>
+    /// Applies the default policy of the three profiles.
+    /// </summary>
+    public static void ApplyPolicySnapshot(FirewallPolicySnapshot snapshot)
+    {
+        foreach (var profile in FirewallPolicySnapshot.Profiles)
+        {
+            var policy = snapshot[profile];
+            UpdatePolicy(profile, policy.Enabled, policy.BlockInbound, policy.BlockOutbound, policy.NotificationsDisabled);
+        }
     }
 
     public enum Status

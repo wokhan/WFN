@@ -53,7 +53,7 @@ public class CustomRule : Rule
         }
 
         firewallRule.Action = Action;
-        firewallRule.Direction = NET_FW_RULE_DIRECTION_.NET_FW_RULE_DIR_OUT;
+        firewallRule.Direction = Direction;
         firewallRule.Enabled = true;
         firewallRule.Profiles = Profiles;
         firewallRule.InterfaceTypes = "All";
@@ -93,8 +93,9 @@ public class CustomRule : Rule
     }
 
     public CustomRule(string ruleName, string? currentPath, string? currentAppPkgId, string? localUserOwner, string? service, int protocol, string? target
-        , string? targetPort, string? localport, int profiles, CustomRuleAction action)
+        , string? targetPort, string? localport, int profiles, CustomRuleAction action, NET_FW_RULE_DIRECTION_ direction = NET_FW_RULE_DIRECTION_.NET_FW_RULE_DIR_OUT)
     {
+        Direction = direction;
         ApplicationName = string.IsNullOrWhiteSpace(currentPath) ? null : currentPath;
         AppPkgId = currentAppPkgId;
         LUOwn = localUserOwner;

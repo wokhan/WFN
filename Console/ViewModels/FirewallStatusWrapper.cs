@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 
 using Wokhan.WindowsFirewallNotifier.Common.Net.WFP;
+using Wokhan.WindowsFirewallNotifier.Common.Net.WFP.Lockout;
 using Wokhan.WindowsFirewallNotifier.Console.Helpers;
 
 namespace Wokhan.WindowsFirewallNotifier.Console.ViewModels;
@@ -157,13 +158,30 @@ public partial class FirewallStatusWrapper : ObservableObject
         DomainIsOutAllowed = !DomainIsOutBlocked;
     }
 
-    public void Save([param: NotNull] Func<Func<bool>, string, string, bool> checkResult)
+    /// <summary>
+    /// The firewall policy described by the current (possibly modified) values.
+    /// </summary>
+    public FirewallPolicySnapshot ToPolicySnapshot()
     {
-        if (!checkResult(UpdateFirewallPolicies, "Successfully applied the firewall settings", "Failed to apply the firewall settings!"))
-        {
-            return;
-        }
+        return new FirewallPolicySnapshot(new ProfilePolicy(PrivateIsEnabled, PrivateIsInBlockedNotif || PrivateIsInBlocked, PrivateIsOutBlocked, !PrivateIsInBlockedNotif),
+                                          new ProfilePolicy(PublicIsEnabled, PublicIsInBlockedNotif || PublicIsInBlocked, PublicIsOutBlocked, !PublicIsInBlockedNotif),
+                                          new ProfilePolicy(DomainIsEnabled, DomainIsInBlockedNotif || DomainIsInBlocked, DomainIsOutBlocked, !DomainIsInBlockedNotif));
+    }
 
+    /// <summary>
+    /// Applies the firewall policy (first step of the save, see <see cref="InstallOrUninstall"/> for the second one).
+    /// </summary>
+    public bool ApplyPolicies([param: NotNull] Func<Func<bool>, string, string, bool> checkResult)
+    {
+        var target = ToPolicySnapshot();
+        return checkResult(() => { FirewallHelper.ApplyPolicySnapshot(target); return true; }, "Successfully applied the firewall settings", "Failed to apply the firewall settings!");
+    }
+
+    /// <summary>
+    /// Installs the notification mode (Notifier task, audit policy, default rules) if outgoing connections are blocked by default, uninstalls it otherwise.
+    /// </summary>
+    public void InstallOrUninstall([param: NotNull] Func<Func<bool>, string, string, bool> checkResult)
+    {
         if ((PrivateIsEnabled && PrivateIsOutBlocked) || (PublicIsEnabled && PublicIsOutBlocked) || (DomainIsEnabled && DomainIsOutBlocked))
         {
             InstallHelper.Install(checkResult);
@@ -174,14 +192,5 @@ public partial class FirewallStatusWrapper : ObservableObject
         }
 
         Init();
-    }
-
-    private bool UpdateFirewallPolicies()
-    {
-        FirewallHelper.UpdatePrivatePolicy(PrivateIsEnabled, PrivateIsInBlockedNotif || PrivateIsInBlocked, PrivateIsOutBlocked, !PrivateIsInBlockedNotif);
-        FirewallHelper.UpdatePublicPolicy(PublicIsEnabled, PublicIsInBlockedNotif || PublicIsInBlocked, PublicIsOutBlocked, !PublicIsInBlockedNotif);
-        FirewallHelper.UpdateDomainPolicy(DomainIsEnabled, DomainIsInBlockedNotif || DomainIsInBlocked, DomainIsOutBlocked, !DomainIsInBlockedNotif);
-
-        return true;
     }
 }
