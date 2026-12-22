@@ -65,6 +65,7 @@ Main NuGet packages: CommunityToolkit.Mvvm, Microsoft.Windows.CsWin32 (P/Invoke 
 |---|---|
 | `Net/WFP/FirewallHelper.cs` | Wrapper around the COM `HNetCfg.FwPolicy2` (`INetFwPolicy2`): add/remove/list rules, `GetMatchingRules` (does a rule already cover this connection?), profiles, firewall status. Despite the folder name, **no native WFP (`Fwpm*`) API is used anywhere** today. |
 | `Net/WFP/Rules/` | `Rule` (base), `FwRule` (existing COM rule), `CustomRule` (rule created by WFN), `WSHRule` (Windows Service Hardening rules). |
+| `Net/WFP/Lockout/` | Lockout guard: `FirewallPolicySnapshot` (default policy of the three profiles, read/applied by `FirewallHelper.GetPolicySnapshot`/`ApplyPolicySnapshot`), `RemoteAccessDetector` (remote session via `GetSystemMetrics`, virtual/cloud machine via WMI and cloud agent services), `LockoutRiskAnalyzer` (established connections of servers and known remote access tools that no allow rule covers). |
 | `Net/WFP/Filtering/NetshHelper.cs` | Runs `netsh wfp show filters` / `show state` and parses the XML output (to find the filter that blocked a connection). |
 | `Net/IP/` | `IPHelper` (`GetMaxUserPort`, `MergePorts`, TCP/UDP tables, EStats bandwidth, routes), with CsWin32 overrides in `NativeOverrides/`. |
 | `Net/DNS/`, `Net/GeoLocation/` | Reverse DNS cache, MaxMind GeoIP lookup. |
@@ -100,6 +101,11 @@ Main NuGet packages: CommunityToolkit.Mvvm, Microsoft.Windows.CsWin32 (P/Invoke 
 - **Pages** (`UI/Pages/`, hosted in `MainWindow`): `Connections`, `AdapterInfo`, `Status` (firewall status + Notifier installation), `Rules`, `EventsLog`. Periodically refreshed pages derive from `TimerBasedPage`.
 - **Controls**: `UI/Controls/` (`AdminPanel`, `BandwidthGraph`, `Map`). **Windows**: `UI/Windows/` (`About`, `Options`).
 - **View models**: `ViewModels/` (`MonitoredConnection`, `FirewallStatusWrapper`, grouped collections...).
+- **Applying the firewall settings** (`UI/Pages/Status.xaml.cs`, "Apply" button):
+  1. `LockoutRiskAnalyzer.Analyze` compares the current and new policies on the active profiles. If the change blocks more and the session is remote, the machine is virtual, or connections giving access to the machine are not covered by a rule, a warning is shown (with an option to create allow rules for those programs);
+  2. `FirewallStatusWrapper.ApplyPolicies` applies the policy;
+  3. for a risky change, `UI/Windows/ConfirmPolicyChange` asks for a confirmation within 60 seconds, otherwise the previous policy is restored (a frozen remote session cannot answer);
+  4. `FirewallStatusWrapper.InstallOrUninstall` installs or uninstalls the notification mode.
 - **Installation of the notification mode**: `Helpers/InstallHelper.Install`, called from `FirewallStatusWrapper`:
   1. remove the previous scheduled task;
   2. create the `WindowsFirewallNotifierTask` scheduled task (logon trigger, highest privileges) from the embedded template `Resources/TaskTemplate.xml` (`{0}` user id and `{1}` command are in CDATA sections, `{2}` arguments is plain XML text), then run it;
