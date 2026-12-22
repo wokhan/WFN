@@ -28,6 +28,9 @@ public class FwRule : Rule
     private string? _applicationName = null;
     public override string? ApplicationName => this.GetOrSetValueAsync(() => SetAppNameAndLogoAsync(), ref _applicationName, OnAppNamePropertyChanged);
     
+    // ApplicationName is resolved asynchronously (and is null until then): rule matching needs the raw path right away.
+    protected internal override string? MatchingApplicationPath => InnerRule.ApplicationName is null ? null : Environment.ExpandEnvironmentVariables(InnerRule.ApplicationName);
+
     private void OnAppNamePropertyChanged(string _)
     {
         OnPropertyChanged(nameof(ApplicationName));

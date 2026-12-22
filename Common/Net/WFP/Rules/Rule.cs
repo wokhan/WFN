@@ -30,6 +30,12 @@ public abstract class Rule : INotifyPropertyChanged
     public abstract object? Interfaces { get; }
     public abstract string? InterfaceTypes { get; }
     public abstract string? ApplicationName { get; }
+
+    /// <summary>
+    /// Application path used to match connections against this rule. Unlike <see cref="ApplicationName"/>, which can be
+    /// resolved asynchronously (and then be null on first access), this value must be available synchronously.
+    /// </summary>
+    protected internal virtual string? MatchingApplicationPath => ApplicationName;
     public virtual string ApplicationShortName => !String.IsNullOrEmpty(ApplicationName) ? Path.GetFileName(ApplicationName) : string.Empty;
     public virtual string? ApplicationPath => !String.IsNullOrEmpty(ApplicationName) ? Path.GetDirectoryName(ApplicationName) : string.Empty;
     public abstract string? ServiceName { get; }
@@ -206,7 +212,7 @@ public abstract class Rule : INotifyPropertyChanged
         }*/
         return Enabled
                  && ((Profiles & currentProfile) != 0 || (Profiles & (int)NET_FW_PROFILE_TYPE2_.NET_FW_PROFILE2_ALL) != 0)
-                 && (string.IsNullOrEmpty(ApplicationName) || StringComparer.CurrentCultureIgnoreCase.Equals(ApplicationName, path))
+                 && (string.IsNullOrEmpty(MatchingApplicationPath) || StringComparer.CurrentCultureIgnoreCase.Equals(MatchingApplicationPath, path))
                  && (string.IsNullOrEmpty(ServiceName) || !string.IsNullOrEmpty(service) && ServiceName == "*" || StringComparer.CurrentCultureIgnoreCase.Equals(ServiceName, service))
                  && (Protocol == WFP.Protocol.ANY || Protocol == protocol)
                  && CheckRuleAddresses(RemoteAddresses, target)
@@ -223,7 +229,7 @@ public abstract class Rule : INotifyPropertyChanged
     public bool MatchesEvent(int currentProfile, string appPkgId, string service, string path, string target = "*", string remoteport = "*")
     {
         var friendlyPath = string.IsNullOrWhiteSpace(path) ? path : PathResolver.ResolvePath(path);
-        var ruleFriendlyPath = string.IsNullOrWhiteSpace(ApplicationName) ? ApplicationName : PathResolver.ResolvePath(ApplicationName);
+        var ruleFriendlyPath = string.IsNullOrWhiteSpace(MatchingApplicationPath) ? MatchingApplicationPath : PathResolver.ResolvePath(MatchingApplicationPath);
         var ret = Enabled
                    && ((Profiles & currentProfile) != 0 || (Profiles & (int)NET_FW_PROFILE_TYPE2_.NET_FW_PROFILE2_ALL) != 0)
                    && (string.IsNullOrEmpty(ruleFriendlyPath) || ruleFriendlyPath.Equals(friendlyPath, StringComparison.OrdinalIgnoreCase))
